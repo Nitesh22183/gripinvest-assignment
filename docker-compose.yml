@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  frontend:
+    build: ./frontend        # Look in frontend folder for Dockerfile
+    ports:
+      - "3000:3000"          # Map laptop port 3000 to container port 3000
+    depends_on:
+      - backend              # Wait for backend to start first
+    networks:
+      - my-network
+
+  backend:
+    build: ./backend         # Look in backend folder for Dockerfile
+    ports:
+      - "5000:5000"
+    networks:
+      - my-network
+
+networks:
+  my-network:                # This creates the "tunnel" between them
+    driver: bridge
